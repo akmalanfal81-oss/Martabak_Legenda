@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martabak Legenda Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-crown text-gold"></i> MartabakLegenda</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#lokasi">Lokasi</a></li>
+                <li id="auth-btn"><button class="btn-gold" onclick="showLoginModal()">Masuk / Daftar</button></li>
+                <li id="profile-btn" style="display:none;" onclick="showProfile()">
+                    <span id="user-display-name" style="margin-right:10px; font-weight:bold;">User</span>
+                    <i class="fas fa-user-circle fa-2x"></i>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div> 
+        <div class="hero-content">
+            <h1>Cita Rasa Klasik, <span class="text-gold">Sentuhan Premium.</span></h1>
+            <p>Nikmati kelembutan terang bulan dan kerenyahan martabak.</p>
+            
+            <div class="event-ribbon">
+                <i class="fas fa-gift"></i>
+                <span>Promo: Diskon 50% Martabak Mozzarella!</span>
+            </div>
+
+            <button class="btn-gold btn-large" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">
+                Pesan Sekarang <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="menu" class="section-bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Menu Favorit</h2>
+                <p>Pilih kategori menu yang Anda suka</p>
+            </div>
+            
+            <div class="filter-buttons">
+                <button onclick="filterMenu('all')" class="filter-btn active" data-filter="all">Semua</button>
+                <button onclick="filterMenu('martabak')" class="filter-btn" data-filter="martabak">Martabak</button>
+                <button onclick="filterMenu('terangbulan')" class="filter-btn" data-filter="terangbulan">Terang Bulan</button>
+            </div>
+            
+            <div class="menu-grid" id="menu-list">
+                </div>
+        </div>
+    </section>
+
+    <section id="lokasi">
+        <div class="container">
+             <div class="section-header"><h2>Lokasi & Pengantaran</h2></div>
+            <div class="map-layout">
+                <div class="map-container shadow-box">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.336140562635!2d106.8197!3d-6.2201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTMnMTIuNCJTIDEwNsKwNDknMTAuOSJF!5e0!3m2!1sid!2sid!4v1620000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="delivery-panel shadow-box">
+                    <h3><i class="fas fa-map-marker-alt text-gold"></i> Cek Lokasi</h3>
+                    <p>Kami melayani pengantaran se-Kota.</p>
+                    <button class="btn-outline-gold full-width" onclick="alert('Lokasi terdeteksi!')">Cek Jarak</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container"><p>© 2024 MartabakLegenda Premium.</p></div>
+    </footer>
+
+    <a href="https://wa.me/6285935323752" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i> Chat
+    </a>
+
+    <div id="orderModal" class="modal-overlay">
+        <div class="modal-box shadow-box">
+            <span class="close-btn" onclick="closeModal('orderModal')">×</span>
+            <h2 class="modal-title">Konfirmasi Pesanan</h2>
+            <p class="modal-subtitle">Pesanan akan dicatat & diteruskan ke WhatsApp</p>
+            
+            <form id="formOrder" onsubmit="kirimKeDatabaseDanWA(event)">
+                <div class="input-group">
+                    <label>Nama:</label>
+                    <input type="text" id="order-nama" class="modal-input" placeholder="Nama Anda" required>
+                </div>
+                <div class="input-group">
+                    <label>Menu:</label>
+                    <input type="text" id="order-item" class="modal-input" readonly style="background-color: #eee;">
+                </div>
+                <div class="input-group">
+                    <label>Alamat:</label>
+                    <textarea id="order-alamat" class="modal-input" rows="3" placeholder="Alamat Lengkap..." required></textarea>
+                </div>
+                <button type="submit" class="btn-gold full-width">Pesan Sekarang <i class="fab fa-whatsapp"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-box shadow-box">
+            <span class="close-btn" onclick="closeModal('loginModal')">×</span>
+            
+            <div id="login-form">
+                <h2 class="modal-title">Masuk</h2>
+                <div class="input-group"><input type="email" id="login-email" class="modal-input" placeholder="Email"></div>
+                <div class="input-group"><input type="password" id="login-pass" class="modal-input" placeholder="Password"></div>
+                <button class="btn-gold full-width" onclick="loginUser()">Masuk</button>
+                <p class="switch-auth">Belum punya akun? <a onclick="toggleAuth('register')">Daftar</a></p>
+            </div>
+
+            <div id="register-form" style="display:none;">
+                <h2 class="modal-title">Daftar</h2>
+                <div class="input-group"><input type="text" class="modal-input" placeholder="Nama"></div>
+                <div class="input-group"><input type="email" class="modal-input" placeholder="Email"></div>
+                <button class="btn-gold full-width" onclick="registerUser()">Daftar</button>
+                <p class="switch-auth">Sudah punya akun? <a onclick="toggleAuth('login')">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal-box shadow-box">
+            <span class="close-btn" onclick="closeModal('profileModal')">×</span>
+            <h2 class="modal-title">Profil Saya</h2>
+            <div class="input-group"><label>Nama:</label><input type="text" id="set-name" class="modal-input"></div>
+            <div class="input-group"><label>Email:</label><input type="text" id="set-email" class="modal-input" readonly></div>
+            <button class="btn-gold full-width" onclick="saveSettings()">Simpan</button>
+            <button class="btn-outline-danger" onclick="logoutUser()">Logout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

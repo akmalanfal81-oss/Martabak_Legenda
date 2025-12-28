@@ -1,0 +1,101 @@
+/* --- 1. SETUP & VARS --- */
+:root {
+    --gold: #C5A35E;
+    --navy: #1A2238;
+    --bg: #FDFBF7;
+    --text: #2D3436;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Open Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+/* --- 2. TOMBOL --- */
+button { cursor: pointer; font-family: 'Poppins', sans-serif; }
+.btn-gold {
+    background: linear-gradient(135deg, #C5A35E, #A88645);
+    color: white; padding: 12px 25px; border: none; border-radius: 50px;
+    font-weight: 600; transition: 0.3s;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(197, 163, 94, 0.4); }
+.btn-outline-gold {
+    background: transparent; border: 2px solid var(--gold); color: var(--gold);
+    padding: 10px 20px; border-radius: 50px; font-weight: 600; cursor: pointer;
+}
+.btn-outline-danger {
+    background: transparent; border: 1px solid red; color: red;
+    padding: 10px; width: 100%; border-radius: 10px; margin-top: 10px; cursor: pointer;
+}
+.full-width { width: 100%; display: block; margin-top: 10px; }
+
+/* --- 3. NAVBAR --- */
+nav {
+    background: rgba(26, 34, 56, 0.98); position: fixed; top: 0; width: 100%;
+    z-index: 999; padding: 15px 0; color: white;
+}
+.nav-container { display: flex; justify-content: space-between; align-items: center; width: 90%; max-width: 1200px; margin: auto; }
+.nav-links { list-style: none; display: flex; gap: 20px; align-items: center; }
+.nav-links a { color: white; text-decoration: none; font-weight: 600; cursor: pointer;}
+.logo { font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: bold; }
+.text-gold { color: var(--gold); }
+
+/* --- 4. HERO SECTION --- */
+header.hero {
+    position: relative; height: 90vh; margin-top: 60px;
+    display: flex; align-items: center;
+    background: url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=1920&q=80') center/cover no-repeat;
+}
+/* PERBAIKAN PENTING: pointer-events: none agar tombol dibawahnya bisa diklik */
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 1; pointer-events: none;
+}
+.hero-content {
+    position: relative; z-index: 2; color: white; max-width: 600px; padding-left: 5%;
+}
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: 3rem; line-height: 1.2; margin-bottom: 20px; }
+.event-ribbon {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 20px;
+    border: 1px solid var(--gold); color: var(--gold); margin-bottom: 20px;
+}
+
+/* --- 5. MENU GRID --- */
+.container { width: 90%; max-width: 1200px; margin: auto; padding: 50px 0; }
+.section-bg-light { background: #fdfbf7; }
+.section-header { text-align: center; margin-bottom: 40px; }
+.filter-buttons { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+.filter-btn {
+    padding: 10px 25px; border: 1px solid #ddd; background: white; border-radius: 30px; cursor: pointer;
+}
+.filter-btn.active { background: var(--gold); color: white; border-color: var(--gold); }
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.card img { width: 100%; height: 200px; object-fit: cover; }
+.card-content { padding: 20px; text-align: center; }
+.price-tag { display: block; font-size: 1.2rem; font-weight: bold; color: var(--gold); margin: 10px 0; }
+
+/* --- 6. MODALS --- */
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;
+}
+.modal-box {
+    background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; position: relative;
+}
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; }
+.input-group { margin-bottom: 15px; text-align: left; }
+.modal-input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-top: 5px;}
+.switch-auth { text-align: center; margin-top: 15px; font-size: 0.9rem; }
+.switch-auth a { color: var(--gold); cursor: pointer; font-weight: bold; }
+
+/* --- 7. UTILS --- */
+.shadow-box { box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: white; border-radius: 15px; }
+.map-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.map-container { height: 300px; border-radius: 15px; overflow: hidden; }
+.delivery-panel { padding: 20px; }
+.whatsapp-float {
+    position: fixed; bottom: 30px; right: 30px; background: #25d366;
+    color: white; padding: 12px 20px; border-radius: 50px; text-decoration: none;
+    font-weight: bold; z-index: 500; display: flex; align-items: center; gap: 8px;
+}
